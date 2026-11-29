@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>sonila_cicek | El örgüsü çiçekler, ücretsiz kargo</title>
+<title>sonilacicek | Gardrops’ta ücretsiz sipariş</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
 <style>
 :root{
@@ -143,14 +143,14 @@ li b{flex:none; width:32px; height:32px; border-radius:50%; background:var(--acc
 <body>
 <main>
   <div class="card">
-    <p class="name">sonila_cicek · El örgüsü çiçekler</p>
-    <h1>Ücretsiz kargo ile el örgüsü çiçekler</h1>
-    <p class="lead">Beğendiğin ürünü seç, Instagram’dan mesaj at; siparişin ücretsiz kargoyla kapına gelsin.</p>
-    <a class="cta" href="https://ig.me/m/sonila_cicek" id="ig-top" rel="noopener">Instagram’dan mesaj gönder</a>
+    <p class="name">sonilacicek · Gardrops</p>
+    <h1>Ücretsiz sipariş için Gardrops uygulaması</h1>
+    <p class="lead">Siparişini Gardrops uygulamasından vererek ücretsiz şekilde alabilirsin.</p>
+    <a class="cta" href="https://www.gardrops.com/sonilacicek-u-17161948" rel="noopener">Gardrops’ta mağazama git</a>
     <ol>
-      <li><b>1</b>Aşağıdan beğendiğin ürünü seç</li>
-      <li><b>2</b>“Ürünü gör”e dokunup mesaj yönergesini oku</li>
-      <li><b>3</b>Instagram’dan bize yaz, ücretsiz kargoyla gönderelim</li>
+      <li><b>1</b>Gardrops uygulamasını aç veya indir</li>
+      <li><b>2</b>Mağazamdan beğendiğin ürünü seç</li>
+      <li><b>3</b>Siparişini uygulamadan ver</li>
     </ol>
   </div>
 </main>
@@ -301,7 +301,6 @@ setView(["grid","compact","large","list"].includes(savedView) ? savedView : "gri
 $("#hint-n").textContent = PRODUCTS.length;
 const shopEl = $("#shop"), hint = $("#hint");
 const goShop = e => { if(e) e.preventDefault(); shopEl.scrollIntoView({behavior:"smooth", block:"start"}); };
-$("#ig-top").addEventListener("click", e => { e.preventDefault(); openInstagram(); });
 hint.addEventListener("click", goShop);
 function updHint(){ hint.hidden = shopEl.getBoundingClientRect().top < innerHeight * 0.6; }
 addEventListener("scroll", updHint, {passive:true}); addEventListener("resize", updHint); updHint();
