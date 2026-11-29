@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>sonilacicek | Gardrops’ta ücretsiz kargo</title>
+<title>sonila_cicek | El örgüsü çiçekler, ücretsiz kargo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
 <style>
 :root{
@@ -128,29 +128,40 @@ li b{flex:none; width:32px; height:32px; border-radius:50%; background:var(--acc
 .howto li{display:list-item;padding:0;border:0;border-radius:0;margin:3px 0;font-size:.88rem;line-height:1.5;gap:0}
 .howto li b{display:inline;width:auto;height:auto;background:none;color:inherit;font-weight:800}
 .empty{text-align:center;color:var(--muted);padding:24px}
+
+.seeall{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 20px;border:2px dashed var(--accent);border-radius:999px;color:var(--accent);font-weight:800;text-decoration:none;font-size:1rem}
+.seeall small{font-weight:600;color:var(--muted)}
+.seeall i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion: reduce){.seeall i{animation:none}}
+.shop{scroll-margin-top:12px}
+.shop-hint{white-space:nowrap;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+.shop-hint[hidden]{display:none}
+.shop-hint i{font-style:normal;animation:nudge 1.4s ease-in-out infinite}
 </style>
 </head>
 <body>
 <main>
   <div class="card">
-    <p class="name">sonilacicek · Gardrops</p>
-    <h1>Ücretsiz kargo için Gardrops uygulaması</h1>
-    <p class="lead">Siparişini Gardrops uygulamasından vererek ücretsiz kargo avantajından yararlanabilirsin.</p>
-    <a class="cta" href="https://www.gardrops.com/sonilacicek-u-17161948" rel="noopener">Gardrops’ta mağazama git</a>
+    <p class="name">sonila_cicek · El örgüsü çiçekler</p>
+    <h1>Ücretsiz kargo ile el örgüsü çiçekler</h1>
+    <p class="lead">Beğendiğin ürünü seç, Instagram’dan mesaj at; siparişin ücretsiz kargoyla kapına gelsin.</p>
+    <a class="cta" href="https://ig.me/m/sonila_cicek" id="ig-top" rel="noopener">Instagram’dan mesaj gönder</a>
     <ol>
-      <li><b>1</b>Gardrops uygulamasını aç veya indir</li>
-      <li><b>2</b>Mağazamdan beğendiğin ürünü seç</li>
-      <li><b>3</b>Siparişini uygulamadan ver</li>
+      <li><b>1</b>Aşağıdan beğendiğin ürünü seç</li>
+      <li><b>2</b>“Ürünü gör”e dokunup mesaj yönergesini oku</li>
+      <li><b>3</b>Instagram’dan bize yaz, ücretsiz kargoyla gönderelim</li>
     </ol>
   </div>
 </main>
-<section class="shop" aria-label="Ürünler"><div class="views" id="views" role="group" aria-label="Görünüm">
+<section class="shop" id="shop" aria-label="Ürünler"><div class="views" id="views" role="group" aria-label="Görünüm">
   <button data-v="grid" class="on" aria-label="Izgara görünümü" title="Izgara"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
   <button data-v="compact" aria-label="Küçük kartlar" title="Küçük"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="9" height="16" rx="1.5"/><rect x="15" y="4" width="5" height="7" rx="1.5"/><rect x="15" y="13" width="5" height="7" rx="1.5"/></svg></button>
   <button data-v="large" aria-label="Büyük kartlar" title="Büyük"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/></svg></button>
   <button data-v="list" aria-label="Liste görünümü" title="Liste"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="7" r="1.3"/><circle cx="5.5" cy="12" r="1.3"/><circle cx="5.5" cy="17" r="1.3"/><rect x="9" y="6" width="11" height="2" rx="1"/><rect x="9" y="11" width="11" height="2" rx="1"/><rect x="9" y="16" width="11" height="2" rx="1"/></svg></button>
 </div>
-<input id="q" class="search" type="search" placeholder="Ürün ara (örn. mavi, çelenk, lale)" aria-label="Ürün ara"><nav class="chips" id="chips" aria-label="Kategoriler"></nav><div id="grid"></div></section>
+<div id="grid"></div></section>
+<button class="shop-hint" id="hint" type="button"><span>Ürünlerimi gör (<span id="hint-n"></span>)</span><i aria-hidden="true">↓</i></button>
 <button class="top" id="top" aria-label="Yukarı çık">↑</button>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Ürün"><div class="sheet" id="sheet"></div></div>
 <script>
@@ -227,14 +238,7 @@ Object.keys(LABELS).forEach(t => {
   d.innerHTML = '<h2 class="cat-h">'+LABELS[t]+'<small>'+CATS[t].length+' ürün</small></h2><div class="cards"></div>';
   $("#grid").appendChild(d); CATS[t].box = d.querySelector(".cards");
 });
-[["", "Tümü", PRODUCTS.length]].concat(Object.keys(LABELS).filter(t => CATS[t]).map(t => [t, LABELS[t], CATS[t].length])).forEach(([t,l,n],k) => {
-  const b = document.createElement("button"); b.className = "chip" + (k ? "" : " on"); b.innerHTML = l+'<small>'+n+'</small>';
-  b.onclick = () => {
-    $("#chips").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
-    activeCat = t; applyCat();
-  };
-  $("#chips").appendChild(b);
-});
+
 PRODUCTS.forEach((p,i) => {
   const c = document.createElement("article"); c.className = "pc";
   c.appendChild(slider(p, true));
@@ -293,12 +297,14 @@ function setView(v){
 VIEWS.addEventListener("click", e => { const b = e.target.closest("button"); if(b) setView(b.dataset.v); });
 let savedView = "grid"; try { savedView = localStorage.getItem("view") || "grid"; } catch(e) {}
 setView(["grid","compact","large","list"].includes(savedView) ? savedView : "grid");
-$("#q").addEventListener("input", e => {
-  const v = e.target.value.trim().toLocaleLowerCase("tr");
-  document.querySelectorAll(".pc").forEach(c => c.hidden = !!v && !c.dataset.q.includes(v));
-  document.querySelectorAll(".cat").forEach(d => { d.dataset.empty = [...d.querySelectorAll(".pc")].every(c => c.hidden) ? "1" : ""; });
-  applyCat();
-});
+
+$("#hint-n").textContent = PRODUCTS.length;
+const shopEl = $("#shop"), hint = $("#hint");
+const goShop = e => { if(e) e.preventDefault(); shopEl.scrollIntoView({behavior:"smooth", block:"start"}); };
+$("#ig-top").addEventListener("click", e => { e.preventDefault(); openInstagram(); });
+hint.addEventListener("click", goShop);
+function updHint(){ hint.hidden = shopEl.getBoundingClientRect().top < innerHeight * 0.6; }
+addEventListener("scroll", updHint, {passive:true}); addEventListener("resize", updHint); updHint();
 const topBtn = $("#top");
 addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > 700), {passive:true});
 topBtn.onclick = () => scrollTo({top:0, behavior:"smooth"});
