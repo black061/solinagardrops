@@ -225,7 +225,7 @@ function openInstagram(){
     // Uygulama yüklüyse doğrudan Instagram açılır; yüklü değilse browser_fallback_url ile web sayfası açılır.
     const u = new URL(IG_LINK);
     location.href = "intent://" + u.host + u.pathname + u.search
-      + "#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=" + encodeURIComponent(IG_LINK) + ";end";
+      + "#Intent;scheme=https;S.browser_fallback_url=" + encodeURIComponent(IG_LINK) + ";end";
   } else if(isIOS){
     // iOS: instagram.com bağlantısı (universal link) uygulama yüklüyse doğrudan uygulamayı açar, yoksa web açılır.
     location.href = IG_LINK;
