@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>sonilacicek | Gardrops’ta ücretsiz sipariş</title>
+<title>sonilacicek | Gardrops’ta ücretsiz kargo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
 <style>
 :root{
@@ -98,14 +98,44 @@ li b{flex:none; width:32px; height:32px; border-radius:50%; background:var(--acc
 .msg{font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:10px 12px;line-height:1.45}
 .note{font-size:.85rem;color:var(--accent);min-height:1.2em}
 .x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2a1650;font-size:1.3rem;cursor:pointer}
+.search{width:100%;max-width:480px;display:block;margin:0 auto 12px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit}
+.pprice{font-weight:800;color:var(--accent);margin-right:auto;align-self:center}
+[hidden]{display:none!important}
+.views{display:flex;gap:4px;width:max-content;margin:0 auto 12px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.views button{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.views button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.views button.on{background:var(--accent);color:var(--accent-ink)}
+.views button.on svg{fill:currentColor}
+#grid[data-view=compact] .cards{grid-template-columns:repeat(3,1fr);gap:10px}
+#grid[data-view=compact] .pc{padding:8px 8px 12px;border-radius:16px}
+#grid[data-view=compact] .pc h2{font-size:.85rem;margin:8px 2px 4px}
+#grid[data-view=compact] .pc p,#grid[data-view=compact] .tag,#grid[data-view=compact] .count,#grid[data-view=compact] .arr{display:none}
+#grid[data-view=compact] .foot{margin:auto 0 0;padding-top:8px}
+#grid[data-view=compact] .btn{padding:8px 10px;font-size:.8rem;width:100%}
+#grid[data-view=compact] .pprice{display:none}
+#grid[data-view=large] .cards{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+#grid[data-view=list] .cards{grid-template-columns:1fr;gap:10px}
+#grid[data-view=list] .pc{display:grid;grid-template-columns:104px 1fr auto;grid-template-areas:"img h b" "img p b";align-items:center;column-gap:14px;padding:10px;border-radius:18px}
+#grid[data-view=list] .slider{grid-area:img;border-radius:12px}
+#grid[data-view=list] .tag,#grid[data-view=list] .count,#grid[data-view=list] .arr,#grid[data-view=list] .dots{display:none}
+#grid[data-view=list] .pc h2{grid-area:h;margin:0;font-size:1rem;align-self:end}
+#grid[data-view=list] .pc p{grid-area:p;margin:2px 0 0;font-size:.82rem;align-self:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#grid[data-view=list] .foot{grid-area:b;margin:0;padding:0}
+#grid[data-view=list] .btn{padding:10px 14px;font-size:.85rem}
+#grid[data-view=list] .pprice{display:none}
+.howto{list-style:decimal;margin:0;padding:12px 14px 12px 34px;display:block;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:.88rem;line-height:1.5;color:var(--ink)}
+.howto .ht{display:block;margin:0 0 6px -20px;font-weight:800;font-size:.95rem}
+.howto li{display:list-item;padding:0;border:0;border-radius:0;margin:3px 0;font-size:.88rem;line-height:1.5;gap:0}
+.howto li b{display:inline;width:auto;height:auto;background:none;color:inherit;font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:24px}
 </style>
 </head>
 <body>
 <main>
   <div class="card">
     <p class="name">sonilacicek · Gardrops</p>
-    <h1>Ücretsiz sipariş için Gardrops uygulaması</h1>
-    <p class="lead">Siparişini Gardrops uygulamasından vererek ücretsiz şekilde alabilirsin.</p>
+    <h1>Ücretsiz kargo için Gardrops uygulaması</h1>
+    <p class="lead">Siparişini Gardrops uygulamasından vererek ücretsiz kargo avantajından yararlanabilirsin.</p>
     <a class="cta" href="https://www.gardrops.com/sonilacicek-u-17161948" rel="noopener">Gardrops’ta mağazama git</a>
     <ol>
       <li><b>1</b>Gardrops uygulamasını aç veya indir</li>
@@ -114,11 +144,23 @@ li b{flex:none; width:32px; height:32px; border-radius:50%; background:var(--acc
     </ol>
   </div>
 </main>
-<section class="shop" aria-label="Ürünler"><nav class="chips" id="chips" aria-label="Kategoriler"></nav><div id="grid"></div></section>
+<section class="shop" aria-label="Ürünler"><div class="views" id="views" role="group" aria-label="Görünüm">
+  <button data-v="grid" class="on" aria-label="Izgara görünümü" title="Izgara"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+  <button data-v="compact" aria-label="Küçük kartlar" title="Küçük"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="9" height="16" rx="1.5"/><rect x="15" y="4" width="5" height="7" rx="1.5"/><rect x="15" y="13" width="5" height="7" rx="1.5"/></svg></button>
+  <button data-v="large" aria-label="Büyük kartlar" title="Büyük"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/></svg></button>
+  <button data-v="list" aria-label="Liste görünümü" title="Liste"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="7" r="1.3"/><circle cx="5.5" cy="12" r="1.3"/><circle cx="5.5" cy="17" r="1.3"/><rect x="9" y="6" width="11" height="2" rx="1"/><rect x="9" y="11" width="11" height="2" rx="1"/><rect x="9" y="16" width="11" height="2" rx="1"/></svg></button>
+</div>
+<input id="q" class="search" type="search" placeholder="Ürün ara (örn. mavi, çelenk, lale)" aria-label="Ürün ara"><nav class="chips" id="chips" aria-label="Kategoriler"></nav><div id="grid"></div></section>
 <button class="top" id="top" aria-label="Yukarı çık">↑</button>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Ürün"><div class="sheet" id="sheet"></div></div>
 <script>
-/* Ürünleri ve fotoğrafları buradan değiştirebilirsiniz (her ürüne 1-3 fotoğraf). */
+/* ===== KATALOG DÜZENLEME REHBERİ =====
+   Ürün eklemek için PRODUCTS listesine şu satırı ekleyin:
+   {name:"Ürün adı", desc:"Açıklama", tag:"Kategori adı", id:"benzersiz-kisa-ad", price:"150 ₺", imgs:["foto1.jpg","https://.../foto2.jpg"]},
+   - tag: Yeni bir kategori yazarsanız (örn. "Saç Tokası") üstteki filtrede kendiliğinden yeni kategori oluşur.
+   - price: isteğe bağlı (boş bırakırsanız fiyat görünmez). imgs: dosya adı, internet adresi veya base64 olabilir.
+   - Kategorilerin görünen adını ve sırasını CAT_LABELS ile değiştirebilirsiniz (isteğe bağlı).
+   - Ürünü silmek için satırını silmeniz yeterli. */
 /* sonila_cicek hesabının mesaj (DM) ekranını doğrudan açar */
 const IG_LINK = "https://ig.me/m/sonila_cicek";
 const PRODUCTS = [
@@ -155,6 +197,7 @@ const PRODUCTS = [
 const $ = s => document.querySelector(s);
 function slider(p, badges){
   const el = document.createElement("div"); el.className = "slider";
+  if(!p.imgs || !p.imgs.length) p = Object.assign({}, p, {imgs:["data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#e5dcf7"/><text x="200" y="225" font-size="90" text-anchor="middle">🌷</text></svg>')]});
   const n = p.imgs.length;
   el.innerHTML = '<div class="track">' + p.imgs.map((s,i)=>'<img src="'+s+'" alt="'+p.name+' - fotoğraf '+(i+1)+'" loading="lazy">').join("") + '</div>'
     + (badges ? '<span class="tag">'+(p.tag||"Buket")+'</span>' + (n>1 ? '<span class="count">'+n+' fotoğraf</span>' : '') : '')
@@ -169,7 +212,13 @@ function slider(p, badges){
   }
   return el;
 }
-const LABELS = {"Buket":"Buketler","Çelenk":"Çelenkler","Anahtarlık":"Anahtarlıklar","Magnet":"Magnetler"};
+/* Kategori görünen adları ve sırası (listede olmayan kategoriler sona, kendi adıyla eklenir) */
+const CAT_LABELS = {"Buket":"Buketler","Çelenk":"Çelenkler","Anahtarlık":"Anahtarlıklar","Magnet":"Magnetler"};
+const LABELS = {};
+Object.keys(CAT_LABELS).forEach(t => { if(PRODUCTS.some(p => (p.tag||"Buket") === t)) LABELS[t] = CAT_LABELS[t]; });
+PRODUCTS.forEach(p => { const t = p.tag || "Buket"; if(!LABELS[t]) LABELS[t] = t; });
+let activeCat = "";
+function applyCat(){ document.querySelectorAll(".cat").forEach(c => c.hidden = (!!activeCat && c.dataset.t !== activeCat) || c.dataset.empty === "1"); }
 const CATS = {};
 PRODUCTS.forEach(p => { const t = p.tag || "Buket"; (CATS[t] = CATS[t] || []).push(p); });
 Object.keys(LABELS).forEach(t => {
@@ -182,14 +231,15 @@ Object.keys(LABELS).forEach(t => {
   const b = document.createElement("button"); b.className = "chip" + (k ? "" : " on"); b.innerHTML = l+'<small>'+n+'</small>';
   b.onclick = () => {
     $("#chips").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
-    document.querySelectorAll(".cat").forEach(c => c.hidden = !!t && c.dataset.t !== t);
+    activeCat = t; applyCat();
   };
   $("#chips").appendChild(b);
 });
 PRODUCTS.forEach((p,i) => {
   const c = document.createElement("article"); c.className = "pc";
   c.appendChild(slider(p, true));
-  c.insertAdjacentHTML("beforeend", '<h2>'+p.name+'</h2><p>'+p.desc+'</p><div class="foot"><button class="btn">Ürünü gör</button></div>');
+  c.insertAdjacentHTML("beforeend", '<h2>'+p.name+'</h2><p>'+p.desc+'</p><div class="foot">'+(p.price?'<span class="pprice">'+p.price+'</span>':'')+'<button class="btn">Ürünü gör</button></div>');
+  c.dataset.q = (p.name+" "+p.desc+" "+(p.tag||"Buket")).toLocaleLowerCase("tr");
   c.querySelector(".btn").onclick = () => openProduct(i);
   CATS[p.tag || "Buket"].box.appendChild(c);
 });
@@ -201,7 +251,8 @@ function openProduct(i){
   sh.innerHTML = '<button class="x" aria-label="Kapat">×</button>';
   sh.appendChild(slider(p, false));
   const info = document.createElement("div"); info.className = "info";
-  info.innerHTML = '<span class="mtag">'+(p.tag||"Buket")+'</span><h2>'+p.name+'</h2><p>'+p.desc+'</p>'
+  info.innerHTML = '<span class="mtag">'+(p.tag||"Buket")+'</span><h2>'+p.name+'</h2>'+(p.price?'<div class="price">'+p.price+'</div>':'')+'<p>'+p.desc+'</p>'
+    + '<ol class="howto"><span class="ht">Mesaj nasıl gönderilir?</span><li>Aşağıdaki butona dokunun, ürün linki otomatik kopyalanır.</li><li>Instagram’da mağazanın mesaj ekranı açılır.</li><li>Mesaj kutusuna basılı tutup <b>Yapıştır</b>’a dokunun.</li><li>Gönder’e basın, en kısa sürede dönüş yapılır.</li></ol>'
     + '<button class="btn" id="ig">Bu ürünü beğendim, Instagram’dan iletişime geç</button>'
     + '<div class="note" id="note"></div><div class="msg">Gönderilecek mesaj: “'+text+'”</div>';
   sh.appendChild(info);
@@ -233,6 +284,21 @@ function openInstagram(){
     window.open(IG_LINK, "_blank", "noopener");
   }
 }
+const VIEWS = $("#views");
+function setView(v){
+  $("#grid").dataset.view = v;
+  VIEWS.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  try { localStorage.setItem("view", v); } catch(e) {}
+}
+VIEWS.addEventListener("click", e => { const b = e.target.closest("button"); if(b) setView(b.dataset.v); });
+let savedView = "grid"; try { savedView = localStorage.getItem("view") || "grid"; } catch(e) {}
+setView(["grid","compact","large","list"].includes(savedView) ? savedView : "grid");
+$("#q").addEventListener("input", e => {
+  const v = e.target.value.trim().toLocaleLowerCase("tr");
+  document.querySelectorAll(".pc").forEach(c => c.hidden = !!v && !c.dataset.q.includes(v));
+  document.querySelectorAll(".cat").forEach(d => { d.dataset.empty = [...d.querySelectorAll(".pc")].every(c => c.hidden) ? "1" : ""; });
+  applyCat();
+});
 const topBtn = $("#top");
 addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > 700), {passive:true});
 topBtn.onclick = () => scrollTo({top:0, behavior:"smooth"});
