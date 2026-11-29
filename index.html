@@ -211,9 +211,26 @@ function openProduct(i){
       try { const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select(); ok = document.execCommand("copy"); a.remove(); } catch(e2) {}
     }
     $("#note").textContent = ok ? "Ürün linki kopyalandı. Instagram açılınca mesaj kutusuna basılı tutup Yapıştır’a dokunun." : "Yukarıdaki mesajı kopyalayıp sohbete yapıştırın.";
-    if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) location.href = IG_LINK; else window.open(IG_LINK, "_blank", "noopener");
+    openInstagram();
   };
   $("#ov").classList.add("open"); sh.scrollTop = 0; sh.querySelector(".x").focus();
+}
+/* Telefonda: Instagram uygulaması varsa yalnızca uygulamada açılır; yoksa tarayıcıda (Google/Chrome/Safari) açılır. Bilgisayarda: normal yeni sekme. */
+function openInstagram(){
+  const ua = navigator.userAgent;
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if(isAndroid){
+    // Uygulama yüklüyse doğrudan Instagram açılır; yüklü değilse browser_fallback_url ile web sayfası açılır.
+    const u = new URL(IG_LINK);
+    location.href = "intent://" + u.host + u.pathname + u.search
+      + "#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=" + encodeURIComponent(IG_LINK) + ";end";
+  } else if(isIOS){
+    // iOS: instagram.com bağlantısı (universal link) uygulama yüklüyse doğrudan uygulamayı açar, yoksa web açılır.
+    location.href = IG_LINK;
+  } else {
+    window.open(IG_LINK, "_blank", "noopener");
+  }
 }
 const topBtn = $("#top");
 addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > 700), {passive:true});
